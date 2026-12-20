@@ -1,0 +1,68 @@
+:root {
+  --color-primary: rgb(8 26 51);
+  --color-bg: #f4f1eb;
+  --color-card: rgb(255 253 250 / 78%);
+  --color-surface: #fff;
+  --color-surface-muted: #faf8f4;
+  --color-text: var(--color-primary);
+  --color-text-secondary: #4a5568;
+  --color-text-muted: #737b8c;
+  --color-accent: var(--color-primary);
+  --color-accent-hover: rgb(20 44 80);
+  --color-accent-soft: rgb(8 26 51 / 8%);
+  --color-border: #e5e1d8;
+  --color-border-strong: #d4cfc4;
+  --color-queued-bg: #f5efe2;
+  --color-queued-text: #7c5a1e;
+  --color-queued-dot: #c98a1b;
+  --color-running-bg: #e6effc;
+  --color-running-text: #1e4e9c;
+  --color-running-dot: #2f6bd8;
+  --color-succeeded-bg: #e6f4ea;
+  --color-succeeded-text: #1f6b3a;
+  --color-succeeded-dot: #2e8b4e;
+  --color-failed-bg: #fbeaea;
+  --color-failed-text: #a12b2b;
+  --color-failed-dot: #d13b3b;
+  --shadow-sm: 0 1px 2px rgb(8 26 51 / 4%), 0 2px 6px rgb(8 26 51 / 3%);
+  --shadow-md: 0 4px 12px rgb(8 26 51 / 6%), 0 12px 32px rgb(8 26 51 / 8%);
+  --shadow-overlay: 0 16px 48px rgb(8 26 51 / 20%);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --font-mono: ui-monospace, sfmono-regular, menlo, monaco, consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background:
+    radial-gradient(800px 420px at 50% -120px, rgb(8 26 51 / 5.5%), transparent 72%),
+    radial-gradient(600px 360px at 5% 28%, rgb(205 190 163 / 11%), transparent 70%),
+    var(--color-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

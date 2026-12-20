@@ -55,7 +55,7 @@ export function DashboardPage() {
   }, []);
 
   const renderRunsContent = () => {
-    if (isLoading && runs.length === 0) {
+    if (isLoading) {
       return <RunListSkeleton />;
     }
 

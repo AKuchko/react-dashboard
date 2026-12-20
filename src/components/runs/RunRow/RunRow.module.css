@@ -1,0 +1,130 @@
+.runRow {
+  display: grid;
+  grid-template-columns: var(
+    --run-list-columns,
+    minmax(150px, 2fr) minmax(100px, 1.2fr) 104px 124px 88px
+  );
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  color: var(--color-text);
+  text-align: left;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.runRow:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.runIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.runName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.runBranch {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.runRepository {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.runStatus {
+  justify-self: start;
+}
+
+.runMeta {
+  display: contents;
+}
+
+.runDate {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.runDuration {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (width <= 900px) {
+  .runRow {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+}
+
+@media (width <= 640px) {
+  .runRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity status"
+      "repository meta";
+    gap: 8px 12px;
+    padding: 12px 14px;
+  }
+
+  .runIdentity {
+    grid-area: identity;
+  }
+
+  .runRepository {
+    grid-area: repository;
+    align-self: center;
+  }
+
+  .runStatus {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .runMeta {
+    grid-area: meta;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-self: end;
+  }
+
+  .runDate {
+    font-size: 12px;
+  }
+
+  .runDuration {
+    min-width: 40px;
+    font-size: 12px;
+  }
+}

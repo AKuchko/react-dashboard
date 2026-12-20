@@ -1,0 +1,145 @@
+.runList {
+  --run-list-columns: minmax(150px, 2fr) minmax(100px, 1.2fr) 104px 124px 88px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listHeader {
+  display: grid;
+  grid-template-columns: var(--run-list-columns);
+  gap: 16px;
+  padding: 0 17px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.durationColumn {
+  text-align: right;
+}
+
+.listItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.runList .skeletonRow {
+  display: grid;
+  grid-template-columns: var(--run-list-columns);
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.skeletonIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.skeletonRow .skeletonTitle {
+  width: 70%;
+  height: 14px;
+}
+
+.skeletonRow .skeletonBranch {
+  width: 45%;
+  height: 10px;
+}
+
+.skeletonRow .skeletonRepository {
+  width: 96px;
+  max-width: 100%;
+}
+
+.skeletonRow .skeletonBadge {
+  justify-self: start;
+  width: 84px;
+  height: 24px;
+  border-radius: 999px;
+}
+
+.skeletonMeta {
+  display: contents;
+}
+
+.skeletonRow .skeletonDate {
+  width: 112px;
+}
+
+.skeletonRow .skeletonDuration {
+  justify-self: end;
+  width: 40px;
+}
+
+@media (width <= 900px) {
+  .runList {
+    --run-list-columns: minmax(110px, 1.8fr) minmax(80px, 1fr) 104px 124px 88px;
+  }
+
+  .listHeader {
+    gap: 12px;
+    padding: 0 13px 4px;
+  }
+
+  .runList .skeletonRow {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+}
+
+@media (width <= 640px) {
+  .listHeader {
+    display: none;
+  }
+
+  .runList .skeletonRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity status"
+      "repository meta";
+    gap: 8px 12px;
+    padding: 12px 14px;
+  }
+
+  .skeletonIdentity {
+    grid-area: identity;
+  }
+
+  .skeletonRow .skeletonRepository {
+    grid-area: repository;
+    width: 96px;
+    align-self: center;
+  }
+
+  .skeletonRow .skeletonBadge {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .skeletonMeta {
+    grid-area: meta;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-self: end;
+  }
+
+  .skeletonRow .skeletonDate {
+    flex-shrink: 0;
+    width: 90px;
+  }
+
+  .skeletonRow .skeletonDuration {
+    flex-shrink: 0;
+    width: 40px;
+  }
+}

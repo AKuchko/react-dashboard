@@ -1,0 +1,54 @@
+.statusBadge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.queued {
+  color: var(--color-queued-text);
+  background-color: var(--color-queued-bg);
+}
+
+.queued .statusDot {
+  background-color: var(--color-queued-dot);
+}
+
+.running {
+  color: var(--color-running-text);
+  background-color: var(--color-running-bg);
+}
+
+.running .statusDot {
+  background-color: var(--color-running-dot);
+}
+
+.succeeded {
+  color: var(--color-succeeded-text);
+  background-color: var(--color-succeeded-bg);
+}
+
+.succeeded .statusDot {
+  background-color: var(--color-succeeded-dot);
+}
+
+.failed {
+  color: var(--color-failed-text);
+  background-color: var(--color-failed-bg);
+}
+
+.failed .statusDot {
+  background-color: var(--color-failed-dot);
+}

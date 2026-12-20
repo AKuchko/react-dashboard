@@ -1,0 +1,15 @@
+.pageLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+@media (width <= 640px) {
+  .pageLayout {
+    gap: 20px;
+    padding: 20px 16px 32px;
+  }
+}
